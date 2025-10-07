@@ -1,7 +1,7 @@
 import { Figurinha } from "./schema.js";
 
 function escapeRegex(text) {
-    return text.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '');
+  return text.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
 }
 
 export const pesqPorNumero = async (numero) => {
