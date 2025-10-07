@@ -18,7 +18,7 @@ export const pesqPorTema = async (tema) => {
       const safeTema = escapeRegex(tema);
       console.log(safeTema)
       console.log(tema)
-      return await Figurinha.find({ resposta: { $regex: safeTema, $options: "i" } }).exec();
+      return await Figurinha.find({ tema: { $regex: safeTema, $options: "i" } }).exec();
     } catch (error) {
       console.error('Erro ao pesquisar Figurinha', error.message);
       throw error;

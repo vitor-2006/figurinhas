@@ -32,7 +32,7 @@ routesFigurinha.put('/figurinha/:id', async (req, res) => {
     if(updatedFigurinha) {
         return res.status(200).send({ message: 'Figurinha atualizada com sucesso', figurinha: updatedFigurinha })
     } else {
-        return res.status(404).send({ message: 'Figurinha não encontrada ou inválido' })
+        return res.status(404).send({ message: 'Figurinha não encontrada ou inválida' })
     }
 });
 
