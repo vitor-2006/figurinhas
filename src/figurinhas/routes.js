@@ -4,10 +4,11 @@ import { createFigurinha } from './post.js';
 import { updateFigurinha } from "./put.js"
 import { deleteFigurinha } from './delete.js';
 import { pesqPorNumero, pesqPorTema } from './pesquisa.js'
+import { middleWare } from '../middleware/authentication.js';
 
 const routesFigurinha  = express.Router();
 
-routesFigurinha.get('/figurinha', async (req, res) => {
+routesFigurinha.get('/figurinha', middleWare, async (req, res) => {
     const figurinhas = await getFigurinha()
     if(figurinhas) {
         return res.status(200).send(figurinhas)
@@ -16,7 +17,7 @@ routesFigurinha.get('/figurinha', async (req, res) => {
     }
 });
 
-routesFigurinha.post('/figurinha', async (req, res) => {
+routesFigurinha.post('/figurinha', middleWare, async (req, res) => {
     const { numero, tema } = req.body
     const newFigurinha = await createFigurinha(numero, tema)
     if(!newFigurinha) {
@@ -25,7 +26,7 @@ routesFigurinha.post('/figurinha', async (req, res) => {
     return res.status(201).send({ message: 'Figurinha criada com sucesso', figurinha: newFigurinha })
 });
 
-routesFigurinha.put('/figurinha/:id', async (req, res) => {
+routesFigurinha.put('/figurinha/:id', middleWare, async (req, res) => {
     const { id } = req.params
     const { numero, tema } = req.body
     const updatedFigurinha = await updateFigurinha(id, numero, tema)
@@ -36,7 +37,7 @@ routesFigurinha.put('/figurinha/:id', async (req, res) => {
     }
 });
 
-routesFigurinha.delete('/figurinha/:id', async (req, res) => {
+routesFigurinha.delete('/figurinha/:id', middleWare, async (req, res) => {
     const { id } = req.params
     const deletedFigurinha = deleteFigurinha(id)
     if(deletedFigurinha) {
@@ -46,7 +47,7 @@ routesFigurinha.delete('/figurinha/:id', async (req, res) => {
     }
 });
 
-routesFigurinha.get('/figurinha/search', async (req, res) => {
+routesFigurinha.get('/figurinha/search', middleWare, async (req, res) => {
     const { numero, tema } = req.query
     let searchFigurinha 
     if(numero) {
